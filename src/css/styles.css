@@ -1,0 +1,40 @@
+body {
+	margin: 0;
+	padding: 0;
+}
+
+/* Global styles */
+
+button {
+	cursor: pointer
+}
+
+/* Homepage styles */
+
+#main {
+    width: 100%;
+    height: 100dvh;
+    background-color: rgb(1, 2, 82);
+    color: white;
+    font-family: fantasy;
+}
+
+#start {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+
+#start-btn {
+	width: 10em;
+	height: 5em;
+	background-color: bisque;
+	border-color: grey;
+	border-radius: 3px;
+}
+
+/* Question grid styles */
+

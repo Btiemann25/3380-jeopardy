@@ -1,4 +1,4 @@
 // Page to display while fetching question data
-let createLoadingPage = () => {
+const createLoadingPage = () => {
 	return `<div id="loading-page">Loading questions... please wait :)</div>`;
 }

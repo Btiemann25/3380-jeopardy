@@ -2,10 +2,14 @@
 // Returns map of questions
 async function fetchQuestionData() {
 	// Stores question data
-	let questionsMap = new Map();
+	const questionsMap = new Map();
+
+	// Question point values
+	const pointValues = [100, 200, 300, 400, 500];
+	
 	// Stores categories
-	let categories = [];
-	const CATEGORY_COUNT = 6;
+	const categories = [];
+	// IDs
 	let categoryId = 0;
 	let questionId = 1;
 
@@ -19,9 +23,6 @@ async function fetchQuestionData() {
 		'https://opentdb.com/api.php?category=32&amount=5&type=multiple'
 	];
 
-	// Timeout promise
-	const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
-
 	// Makes fetch request for trivia data, adds data to map
 	async function makeCall() {
 		try {
@@ -34,16 +35,17 @@ async function fetchQuestionData() {
 
 			const questions = await response.json();
 
+			// Gets category, adds to array
 			const category = questions.results[0]['category'];
-
-			// Adds category to array
 			categories.push(category)
 
 			// Adds each question obj to map
-			for (const q of questions.results) {
+			questions.results.forEach((q, idx) => {
+				// Adds point value
+				q['points'] = pointValues[idx];
 				questionsMap.set(questionId, q)
 				questionId++;
-			}
+			});
 		} 
 		catch(err) {
 			console.error(err);
@@ -51,7 +53,7 @@ async function fetchQuestionData() {
 	}
 
 	// Makes one trivia API call every 6 seconds to avoid triggering rate limiter
-	for (i = 0; i < CATEGORY_COUNT; i++) {
+	for (i = 0; i < URLs.length; i++) {
 		await makeCall()
 		categoryId++
 		await sleep(6000);

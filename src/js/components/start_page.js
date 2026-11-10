@@ -1,5 +1,5 @@
 // Start page for jeopardy app
-let createStartPage = () => {
+const createStartPage = () => {
 	return `<div id="start">
 				<h1>Jeopardy!</h1>
 				<button id="start-btn">

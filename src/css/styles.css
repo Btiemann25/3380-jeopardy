@@ -1,9 +1,14 @@
+/* Global styles */
+
+:root {
+	--global-main-color: rgb(1, 2, 82);
+	--global-screen-height: 100dvh;
+}
+
 body {
 	margin: 0;
 	padding: 0;
 }
-
-/* Global styles */
 
 button {
 	cursor: pointer
@@ -13,8 +18,8 @@ button {
 
 #main {
     width: 100%;
-    height: 100dvh;
-    background-color: rgb(1, 2, 82);
+    height: var(--global-screen-height);
+    background-color: var(--global-main-color);
     color: white;
     font-family: fantasy;
 }
@@ -36,5 +41,39 @@ button {
 	border-radius: 3px;
 }
 
+/* Loading page styles */
+
+#loading-page {
+	height: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-size: 36pt;
+}
+
 /* Question grid styles */
 
+#questions-grid {
+	width: 100dvw;
+	height: 100%;
+	background-color: black;
+	display: grid;
+	grid-template: repeat(6, auto) / repeat(6, 16.66dvw);
+	grid-auto-flow: column;
+	gap: .25em;
+}
+
+.category-header {
+	background-color: var(--global-main-color);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	overflow-wrap: break-word;
+	font-size: 16pt;
+}
+
+.question {
+	color: yellow;
+	background-color: var(--global-main-color);
+	font-size: 24pt;
+}

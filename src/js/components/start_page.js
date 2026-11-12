@@ -1,6 +1,6 @@
 // Start page for jeopardy app
 const createStartPage = () => {
-	return `<div id="start">
+	return `<div class="page">
 				<h1>Jeopardy!</h1>
 				<button id="start-btn">
 					Start Game!

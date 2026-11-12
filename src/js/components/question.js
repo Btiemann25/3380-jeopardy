@@ -8,10 +8,8 @@ const createQuestionPage = (qid, qData) => {
 	questionHTML += `<div id="question-container">${questionObj.question}</div>`;
 
 	// Creates answers array, shuffles it
-	let answers = [...questionObj.incorrect_answers, questionObj.correct_answer];
-	// console.log(answers);
+	const answers = [...questionObj.incorrect_answers, questionObj.correct_answer];
 	const shuffledAnswers = shuffleArray([...answers]);
-	// console.log(shuffledAnswers);
 
 	// Adds answer buttons using array
 	questionHTML += `<div id="answer-buttons">`;

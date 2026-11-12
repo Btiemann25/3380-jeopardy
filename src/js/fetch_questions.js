@@ -9,6 +9,14 @@ async function fetchQuestionData() {
 	
 	// Stores categories
 	const categories = [];
+
+	// Question sorting helper
+	const sortKey = {
+		'easy': 1,
+		'medium': 2,
+		'hard': 3
+	};
+
 	// IDs
 	let categoryId = 0;
 	let questionId = 1;
@@ -30,6 +38,7 @@ async function fetchQuestionData() {
 			const response = await fetch(URLs[categoryId]);
 
 			if (!response.ok) {
+				// Throws error with resp code
 				throw new Error(`HTTP error occurred! Status: ${response.status}`);
 			}
 
@@ -39,8 +48,13 @@ async function fetchQuestionData() {
 			const category = questions.results[0]['category'];
 			categories.push(category)
 
+			// Sorts results by difficulty using helper obj
+			const results = questions.results.sort(
+				(a, b) => sortKey[a.difficulty] - sortKey[b.difficulty]
+			);
+
 			// Adds each question obj to map
-			questions.results.forEach((q, idx) => {
+			results.forEach((q, idx) => {
 				// Adds point value
 				q['points'] = pointValues[idx];
 				questionsMap.set(questionId, q)
@@ -56,7 +70,7 @@ async function fetchQuestionData() {
 	for (i = 0; i < URLs.length; i++) {
 		await makeCall()
 		categoryId++
-		await sleep(6000);
+		await sleep(5500);
 	}
 
 	return {

@@ -1,7 +1,7 @@
 // Creates questions table
 const createQuestionsTable = (data) => {
 	// Array for building table HTML
-	let tableHTML = [];
+	const tableHTML = [];
 	const QUESTION_COUNT = 5;
 	const questionValues = [
 		'$100',
@@ -12,8 +12,11 @@ const createQuestionsTable = (data) => {
 	];
 	let questionId = 1;
 
-	tableHTML.push(`<div id="questions-grid">`);
+	// Adds score display
+	tableHTML.push(`<div id="score-display">Score: $0</div>`);
 
+	tableHTML.push(`<div id="questions-grid">`);
+	
 	// Iteratively builds questions table
 	for (i = 0; i < data.categories.length; i++) {
 		// Creates category header
@@ -31,6 +34,6 @@ const createQuestionsTable = (data) => {
 	}
 
 	tableHTML.push(`</div>`);
-	let finalHTML = tableHTML.join('');
+	const finalHTML = tableHTML.join('');
 	return finalHTML;
 }

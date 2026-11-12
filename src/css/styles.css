@@ -1,12 +1,13 @@
 /* Global styles */
-
 :root {
 	--global-main-color: rgb(1, 2, 82);
 	--global-screen-height: 100dvh;
-	--global-btn-font-size: 24pt;
+	--global-h1-size: 4em;
+	--global-h2-size: 2em;
+	--global-btn-font-size: 2em;
 }
 
-body {
+body, h1, h2 {
 	margin: 0;
 	padding: 0;
 }
@@ -16,10 +17,18 @@ button {
 }
 
 button:disabled {
-	opacity: 0.8;
+	opacity: 0.7;
 }
 
-/* Homepage styles */
+h1 {
+	font-size: var(--global-h1-size);
+}
+
+h2 {
+	font-size: var(--global-h2-size);
+}
+
+/* Homepage / Endpage styles */
 
 #main {
     width: 100%;
@@ -29,21 +38,24 @@ button:disabled {
     font-family: fantasy;
 }
 
-#start {
+.page {
 	width: 100%;
 	height: 100%;
 	display: flex;
 	flex-direction: column;
+	gap: 2rem;
 	justify-content: center;
 	align-items: center;
 }
 
-#start-btn {
-	width: 10em;
-	height: 5em;
+#start-btn, #restart-btn {
+	width: 15em;
+	height: 7.5em;
 	background-color: bisque;
 	border-color: grey;
 	border-radius: 3px;
+	font-size: 1em;
+	font-weight: bold;
 }
 
 /* Loading page styles */
@@ -53,14 +65,24 @@ button:disabled {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	font-size: 36pt;
+	font-size: calc(var(--global-h2-size) * 1.5);
 }
 
 /* Question table styles */
 
+#score-display {
+	width: 100%;
+	height: 5%;
+	background-color: black;
+	color: yellow;
+	display: flex;
+	justify-content: center;
+	font-size: var(--global-btn-font-size);
+}
+
 #questions-grid {
 	width: 100dvw;
-	height: 100%;
+	height: 95%;
 	background-color: black;
 	display: grid;
 	grid-template: repeat(6, auto) / repeat(6, calc(100vw / 6));

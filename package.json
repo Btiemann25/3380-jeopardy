@@ -1,0 +1,16 @@
+{
+  "name": "project_6",
+  "version": "1.0.0",
+  "description": "Launches a 6-category, 30-question game of Jeopardy using questions and answers fetched from a trivia API.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "promise-polyfill": "8.3.0"
+  }
+}

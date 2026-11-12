@@ -66,13 +66,14 @@ async function fetchQuestionData() {
 		}
 	}
 
-	// Makes one trivia API call every 6 seconds to avoid triggering rate limiter
+	// Makes one trivia API call every 5.5 seconds to avoid triggering rate limiter
 	for (i = 0; i < URLs.length; i++) {
 		await makeCall()
 		categoryId++
 		await sleep(5500);
 	}
 
+	// Returns obj with questions map and categories array
 	return {
 		'questions': questionsMap,
 		'categories': categories

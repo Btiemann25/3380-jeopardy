@@ -4,10 +4,15 @@ let main = document.getElementById("main");
 // Game state map
 const game = new Map();
 
+// Answers text enum
+const Answers = Object.freeze({
+	Correct: 'Correct',
+	Incorrect: 'Incorrect'
+});
 
-// Displays loading screen, fetches trivia questions
+
+// Displays loading screen and fetches trivia questions
 async function getQuestions() {
-	// Resets page
 	main.innerHTML = "";
 	main.innerHTML = createLoadingPage();
 	// Fetches question data from API
@@ -42,23 +47,24 @@ const loadQuestion = (btn, qData) => {
 	main.innerHTML = "";
 	main.innerHTML = createQuestionPage(qid, qData);
 
-	// Adds listener to answer buttons
+	// Adds listeners to answer buttons
 	const answerBtns = document.querySelectorAll('.answer');
 	for (const b of answerBtns) {
 		b.addEventListener('click', (e) => {
-			// Immediately disables all answer buttons
+			// Answer chosen -- disables all answer buttons
 			for (const b of answerBtns) {
 				b.disabled = true;
 			}
+			// Checks user's answer
 			checkAnswer(e.currentTarget, qid, qData);
 		});
 	}
 }
 
 
-// Checks user answer, updates user's Jeopardy score, returns to question table
+// Checks user answer, updates user's Jeopardy score, and returns to questions table
 async function checkAnswer(btn, qid, qData) {
-	
+	// Answer text and question data
 	const ans = btn.innerText;
 	const questionObj = qData.questions.get(qid);
 	const { points, correct_answer } = questionObj;
@@ -67,11 +73,13 @@ async function checkAnswer(btn, qid, qData) {
 	let newScore;
 	if (ans === correct_answer) {
 		// Correct -- adds visual indicator, adds question points to score
+		btn.innerText = Answers.Correct;
 		btn.classList.add('correct');
 		newScore = game.get('score') + points;
 	}
 	else {
 		// Incorrect -- adds visual indicator, subtracts question points from score
+		btn.innerText = Answers.Incorrect;
 		btn.classList.add('incorrect');
 		newScore = game.get('score') - points;
 	}
@@ -80,14 +88,14 @@ async function checkAnswer(btn, qid, qData) {
 	game.set('score', newScore);
 
 	// Sleeps to let user see answer
-	await sleep(1000);
+	await sleep(1500);
 
 	// Returns to questions table
 	reloadQuestionsTable(qData);
 }
 
 
-// Reloads questions table, disables answered questions, updates score display
+// Reloads questions table, disables answered questions, and updates score display
 const reloadQuestionsTable = (qData) => {
 	// Loads questions table
 	loadQuestionsTable(qData);
@@ -104,7 +112,7 @@ const reloadQuestionsTable = (qData) => {
 
 	// Checks if all questions are answered
 	if (questions.length === answered.size) {
-		// Game over -- moves to end screen
+		// Game over -- loads end page
 		loadEndPage(scoreStr);
 	}
 
@@ -113,7 +121,7 @@ const reloadQuestionsTable = (qData) => {
 		const qid = parseInt(q.dataset.qid);
 		// Checks answered set
 		if (answered.has(qid)) {
-			// Disables that question
+			// Answered -- disables question button
 			q.disabled = true;
 		}
 	}
@@ -150,8 +158,9 @@ const updateScoreDisplay = (score, scoreStr) => {
 }
 
 
+// Starts game -- fetches questions, initializes game state, and loads questions table
 async function startGame() {
-	console.log("Start button pressed!");
+	console.log("Start/restart button pressed!");
 	
 	// Gets question data
 	const qData = await getQuestions(); 
@@ -166,7 +175,7 @@ async function startGame() {
 }
 
 
-// IIFE that renders homepage component, adds event listener to start btn
+// IIFE -- renders start page component and adds event listener to start btn
 (() => {
 	main.innerHTML = createStartPage();
 	let startBtn = document.getElementById("start-btn");

@@ -1,5 +1,5 @@
-// Fetches questions for each category from the trivia API
-// Returns map of questions
+// Fetches five questions per category for six categories from the openTDB trivia API
+// Returns obj containing questions map and categories array
 async function fetchQuestionData() {
 	// Stores question data
 	const questionsMap = new Map();
@@ -31,7 +31,7 @@ async function fetchQuestionData() {
 		'https://opentdb.com/api.php?category=32&amount=5&type=multiple'
 	];
 
-	// Makes fetch request for trivia data, adds data to map
+	// Makes fetch request for trivia data, adds data to question map / category array
 	async function makeCall() {
 		try {
 			
@@ -55,7 +55,7 @@ async function fetchQuestionData() {
 
 			// Adds each question obj to map
 			results.forEach((q, idx) => {
-				// Adds point value
+				// Adds point value to question
 				q['points'] = pointValues[idx];
 				questionsMap.set(questionId, q)
 				questionId++;
@@ -66,7 +66,7 @@ async function fetchQuestionData() {
 		}
 	}
 
-	// Makes one trivia API call every 5.5 seconds to avoid triggering rate limiter
+	// Makes one trivia API call every 5.5 seconds to avoid API rate limiter
 	for (i = 0; i < URLs.length; i++) {
 		await makeCall()
 		categoryId++

@@ -1,9 +1,11 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html>
     <head>
         <Title>Jeopardy</Title>
+        <!-- Styles -->
         <link rel="stylesheet" href="/src/css/styles.css"/>
-        <!-- Polyfill scripts for Promises/fetch -->
+        <!-- Test script and polyfill scripts for Promises/fetch -->
+        <script>delete window.fetch; delete window.Promise;</script>
         <script src="/node_modules/promise-polyfill/dist/polyfill.min.js"></script>  
         <script src="/src/js/fetch_polyfill.js"></script>
         <!-- Component and main scripts -->

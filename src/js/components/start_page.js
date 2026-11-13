@@ -1,6 +1,6 @@
-// Start page for jeopardy app
+// Start page -- renders title and start button
 const createStartPage = () => {
-	return `<div class="page">
+	return `<div class="start-end-page">
 				<h1>Jeopardy!</h1>
 				<button id="start-btn">
 					Start Game!

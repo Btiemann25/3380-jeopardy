@@ -1,4 +1,4 @@
-// Creates question page, fills in question and answers using question ID and question data
+// Question page -- fills in question and answers using question ID and data
 const createQuestionPage = (qid, qData) => {
 	let questionHTML = `<div id="question-page">`;
 

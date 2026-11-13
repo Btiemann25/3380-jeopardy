@@ -88,7 +88,7 @@ async function checkAnswer(btn, qid, qData) {
 	game.set('score', newScore);
 
 	// Sleeps to let user see answer
-	await sleep(1500);
+	await sleep(1000);
 
 	// Returns to questions table
 	reloadQuestionsTable(qData);
